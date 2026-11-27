@@ -4,29 +4,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Política de Cookies | Cajas Sociales</title>
-<meta name="description" content="Política de cookies de Cajas Sociales. Información clara sobre las cookies utilizadas en el sitio.">
+<meta name="description" content="Política de cookies de Cajas Sociales. Información clara sobre el uso de cookies y almacenamiento local en nuestra guía educativa gratuita.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#00253d">
 <link rel="icon" href="img/favicon.ico" type="image/x-icon">
 <style>
-/* ===== PEGA AQUÍ EL MISMO <style> COMPLETO DE index.html ===== */
+/* ===== PEGA AQUÍ EL MISMO <style> COMPLETO DEL index.html ACTUALIZADO (INCLUIDAS LAS REGLAS DE .pagina-interna) ===== */
+.pagina-interna{ padding:90px 0; }
+.pagina-interna .contenedor{ max-width:820px; }
+.pagina-interna h1{ font-family:var(--fuente); font-size:clamp(2rem,4.5vw,3rem);
+  color:var(--azul-900); margin-bottom:18px; line-height:1.15; }
+.pagina-interna .fecha{ color:var(--texto-suave); font-size:0.85rem; margin-bottom:36px; }
+.pagina-interna h2{ font-size:1.35rem; margin:36px 0 14px; }
+.pagina-interna h3{ font-size:1.05rem; margin:24px 0 10px; }
+.pagina-interna p, .pagina-interna li{ color:var(--texto); font-size:0.97rem; }
+.pagina-interna ul{ padding-left:22px; margin-bottom:18px; }
+.pagina-interna li{ margin-bottom:8px; }
+@media (max-width:900px){ .pagina-interna{ padding:60px 0; } }
 </style>
 </head>
 <body class="cookies-pendientes">
 
-<!-- ===== MODAL DE COOKIES ===== -->
-<div class="cookie-overlay"></div>
-<div class="cookie-banner" role="dialog" aria-modal="true" aria-labelledby="titulo-cookies">
+<!-- ===== BANNER INFERIOR DE COOKIES (NO BLOQUEA EL CONTENIDO) ===== -->
+<div class="cookie-banner" role="region" aria-label="Aviso de cookies">
   <div class="cookie-modal">
-    <h2 id="titulo-cookies">Aviso de cookies</h2>
-    <p>Usamos cookies para mejorar tu experiencia y analizar el tráfico de forma anónima. Al aceptar, nos permites ofrecerte contenido más relevante. También puedes rechazar las cookies no esenciales.</p>
+    <div class="cookie-texto">
+      <h2 id="titulo-cookies">Aviso de cookies</h2>
+      <p>Usamos cookies técnicas y analíticas para mejorar la lectura y medir el tráfico de forma anónima. Puedes aceptar o rechazar las cookies no esenciales en cualquier momento.</p>
+      <div class="cookie-enlaces">
+        <a href="privacidad.html">Política de Privacidad</a> ·
+        <a href="politicas-cookies.html">Política de Cookies</a>
+      </div>
+    </div>
     <div class="cookie-acciones">
       <button type="button" class="boton-cookie rechazar" data-cookie="rechazar">Rechazar</button>
       <button type="button" class="boton-cookie aceptar" data-cookie="aceptar">Aceptar cookies</button>
-    </div>
-    <div class="cookie-enlaces">
-      <a href="privacidad.html">Política de Privacidad</a> ·
-      <a href="politicas-cookies.html">Política de Cookies</a>
     </div>
   </div>
 </div>
@@ -50,54 +62,54 @@
     </nav>
   </header>
 
-  <div class="franja-valores">🪙 Guía educativa gratuita · Ahorro comunitario · Sin pagos · Sin donaciones</div>
+  <div class="franja-valores">Guía educativa gratuita · Contenido informativo · No captamos dinero · No ofrecemos servicios financieros</div>
 
   <main>
     <section class="pagina-interna">
       <div class="contenedor">
         <span class="etiqueta-seccion">Legal</span>
         <h1>Política de Cookies</h1>
-        <p class="fecha">Última actualización: enero de 2026</p>
+        <p class="fecha">Última actualización: noviembre de 2026</p>
 
-        <p>Esta política explica qué son las cookies, cuáles usamos en <strong>Cajas Sociales</strong> y cómo puedes gestionarlas. Cajas Sociales es una guía educativa <strong>gratuita, sin pagos ni donaciones</strong>.</p>
+        <p>Esta política explica qué son las cookies, qué tecnologías de almacenamiento empleamos en <strong>Cajas Sociales</strong> y cómo puedes gestionarlas. Cajas Sociales es una guía educativa independiente <strong>gratuita, sin captación de dinero, sin pagos ni donaciones</strong>.</p>
 
-        <h2>1. ¿Qué son las cookies?</h2>
-        <p>Las cookies son pequeños archivos que se almacenan en tu dispositivo al visitar un sitio web. Sirven para recordar preferencias, analizar el tráfico o personalizar contenido. También puede usarse <strong>almacenamiento local (localStorage)</strong> con fines similares.</p>
+        <h2>1. ¿Qué son las cookies y el almacenamiento local?</h2>
+        <p>Las cookies son pequeños archivos de texto que se almacenan en tu navegador al visitar un sitio web para recordar preferencias o medir el rendimiento de las páginas. De forma complementaria, el navegador permite utilizar <strong>almacenamiento local (localStorage)</strong> para guardar tu elección sobre el aviso de cookies sin enviar información personal a servidores externos.</p>
 
-        <h2>2. Cookies que utilizamos</h2>
+        <h2>2. Cookies y tecnologías que utilizamos</h2>
 
-        <h3>a) Cookies técnicas (necesarias)</h3>
-        <p>Permiten el funcionamiento básico del sitio, como mostrar el aviso de cookies y recordar tu decisión durante la visita. No requieren consentimiento.</p>
+        <h3>a) Almacenamiento técnico (necesario)</h3>
+        <p>Permite el funcionamiento básico del aviso de privacidad y recuerda si aceptaste o rechazaste las cookies no esenciales.</p>
         <ul>
-          <li><strong>Aviso de cookies:</strong> se muestra en cada visita para que decidas libremente. La decisión no se guarda de forma persistente.</li>
+          <li><strong>Preferencia de consentimiento (<code>cs_cookie_consent</code>):</strong> se guarda en el almacenamiento local de tu navegador para evitar mostrar el aviso repetidamente una vez que hayas elegido una opción.</li>
         </ul>
 
-        <h3>b) Cookies analíticas (opcionales)</h3>
-        <p>Nos ayudan a entender cómo se usa el sitio de forma anónima y agregada. Solo se activan si aceptas. Actualmente Cajas Sociales <strong>no integra servicios de analítica de terceros</strong>; si en el futuro se añaden, se actualizará esta política.</p>
+        <h3>b) Cookies analíticas y de medición (opcionales)</h3>
+        <p>Nos ayudan a comprender de forma agregada y anónima qué secciones de la guía resultan más útiles y a medir el rendimiento de nuestras campañas informativas. Las cookies no esenciales de medición solo se habilitan si otorgas tu consentimiento expreso en el banner.</p>
 
-        <h3>c) Cookies de terceros</h3>
-        <p>Cajas Sociales no utiliza cookies publicitarias ni de redes sociales. No se comparten datos con terceros con fines comerciales.</p>
+        <h3>c) Sin comercialización de datos</h3>
+        <p>Cajas Sociales no vende, alquila ni cede datos de navegación a terceros, ni muestra publicidad de redes externas dentro de sus artículos educativos.</p>
 
-        <h2>3. ¿Cómo gestionar las cookies?</h2>
-        <p>Puedes aceptar o rechazar las cookies no esenciales desde el aviso que aparece al entrar al sitio. También puedes:</p>
+        <h2>3. ¿Cómo gestionar o revocar las cookies?</h2>
+        <p>Puedes aceptar o rechazar las cookies no esenciales desde el aviso que aparece al ingresar por primera vez al sitio. Además, en cualquier momento puedes:</p>
         <ul>
-          <li>Borrar la preferencia guardada desde la configuración de tu navegador.</li>
-          <li>Bloquear o eliminar cookies desde las opciones de privacidad de tu navegador (Chrome, Firefox, Safari, Edge, etc.).</li>
-          <li>Navegar en modo incógnito para que no se guarden datos al cerrar la sesión.</li>
+          <li>Borrar los datos del sitio y el almacenamiento local desde la configuración de tu navegador para que el banner vuelva a mostrarse.</li>
+          <li>Bloquear o eliminar cookies desde las opciones de privacidad de tu navegador (Chrome, Firefox, Safari, Edge, entre otros).</li>
+          <li>Navegar en modo privado o incógnito para que no se conserven preferencias al cerrar la ventana.</li>
         </ul>
 
-        <h2>4. Consecuencias de rechazar cookies</h2>
-        <p>Si rechazas las cookies no esenciales, el sitio seguirá funcionando con normalidad. El aviso de cookies volverá a aparecer en tu próxima visita, para que puedas decidir de nuevo.</p>
+        <h2>4. Consecuencias de rechazar las cookies no esenciales</h2>
+        <p>Si eliges <strong>«Rechazar»</strong>, podrás leer todo el contenido educativo de Cajas Sociales exactamente igual, sin restricciones ni pérdida de funcionalidad.</p>
 
         <h2>5. Actualizaciones</h2>
-        <p>Podemos actualizar esta política para reflejar cambios técnicos o legales. La fecha de la última actualización aparece al inicio.</p>
+        <p>Podemos actualizar esta política para reflejar mejoras técnicas o ajustes normativos. La fecha de vigencia siempre figura al inicio de esta página.</p>
 
         <h2>6. Contacto</h2>
-        <p>Si tienes dudas sobre esta política, escríbenos a <a href="mailto:contacto@cajassociales.co">contacto@cajassociales.co</a>.</p>
+        <p>Si tienes preguntas sobre esta política de cookies, puedes escribirnos a <a href="mailto:contacto@cajassociales.co">contacto@cajassociales.co</a> o visitar nuestra sección de <a href="contacto.html">Contacto</a>.</p>
 
         <div class="aviso info" style="margin-top:40px;">
-          <h3>📌 Compromiso</h3>
-          <p>Cajas Sociales es <strong>100% gratuita</strong>. No se aceptan donaciones, no se procesan pagos y no se vende ningún producto o servicio.</p>
+          <h3>📌 Compromiso de transparencia</h3>
+          <p><strong>Cajas Sociales</strong> es un proyecto educativo <strong>100% gratuito</strong> financiado por su autor en Colombia. No captamos ahorro, no otorgamos créditos, no aceptamos donaciones ni vendemos productos o servicios.</p>
         </div>
       </div>
     </section>
@@ -108,7 +120,7 @@
       <div class="pie-rejilla">
         <div>
           <h4>🪙 Cajas Sociales</h4>
-          <p>Guía educativa y gratuita sobre ahorro comunitario y economía solidaria.</p>
+          <p>Guía educativa y gratuita sobre ahorro comunitario y economía solidaria. Sitio sin fines de lucro ni intermediación financiera.</p>
         </div>
         <div>
           <h4>Temas</h4>
@@ -122,8 +134,8 @@
         <div>
           <h4>Legal</h4>
           <ul>
-            <li><a href="privacidad.html">Privacidad</a></li>
-            <li><a href="politicas-cookies.html">Cookies</a></li>
+            <li><a href="privacidad.html">Política de Privacidad</a></li>
+            <li><a href="politicas-cookies.html">Política de Cookies</a></li>
             <li><a href="contacto.html">Contacto</a></li>
           </ul>
         </div>
@@ -131,12 +143,12 @@
           <h4>Contacto</h4>
           <ul>
             <li>📧 <a href="mailto:contacto@cajassociales.co">contacto@cajassociales.co</a></li>
-            <li>📞 Emergencias: 123</li>
+            <li>🇨🇴 Colombia · Contenido educativo</li>
           </ul>
         </div>
       </div>
       <div class="pie-legal">
-        <p>© 2026 Cajas Sociales — Todos los derechos reservados.</p>
+        <p>© 2026 Cajas Sociales — Guía educativa independiente. Todos los derechos reservados.</p>
         <p><a href="privacidad.html">Privacidad</a> · <a href="politicas-cookies.html">Cookies</a> · <a href="contacto.html">Contacto</a></p>
       </div>
     </div>
@@ -148,8 +160,17 @@
 (function () {
   var body = document.body;
   var botones = document.querySelectorAll('.boton-cookie');
+  try {
+    if (localStorage.getItem('cs_cookie_consent')) {
+      body.classList.remove('cookies-pendientes');
+    }
+  } catch (e) {}
   botones.forEach(function (btn) {
     btn.addEventListener('click', function () {
+      var decision = btn.getAttribute('data-cookie') || 'rechazar';
+      try {
+        localStorage.setItem('cs_cookie_consent', decision);
+      } catch (e) {}
       body.classList.remove('cookies-pendientes');
     });
   });
