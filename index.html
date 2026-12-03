@@ -38,29 +38,65 @@ body{ font-family:var(--fuente-sans); color:var(--texto); background:var(--blanc
 a{ color:var(--azul-700); text-decoration:none; transition:color var(--trans); }
 a:hover{ color:var(--azul-500); }
 
-/* ===== AVISO DE COOKIES NO OBSTRUCTIVO ===== */
-.cookie-banner{ position:fixed; left:20px; right:20px; bottom:20px; display:none;
-  justify-content:center; z-index:9999; }
-body.cookies-pendientes .cookie-banner{ display:flex; }
-.cookie-modal{ background:var(--blanco); max-width:960px; width:100%;
-  padding:20px 28px; border-radius:4px; box-shadow:0 12px 40px rgba(0,26,43,0.18);
-  border:1px solid var(--azul-200); border-left:4px solid var(--azul-900);
-  display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
-.cookie-texto{ flex:1; min-width:260px; }
-.cookie-modal h2{ font-family:var(--fuente); font-size:1.1rem; margin-bottom:4px;
-  color:var(--azul-900); font-weight:700; }
-.cookie-modal p{ font-size:0.86rem; color:var(--texto-suave); margin-bottom:6px; line-height:1.5; }
-.cookie-acciones{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-.cookie-acciones .boton-cookie{ display:inline-block; padding:10px 22px; border-radius:3px;
-  font-weight:700; font-size:0.84rem; text-decoration:none; transition:all var(--trans);
-  text-align:center; font-family:var(--fuente-sans); letter-spacing:0.02em; cursor:pointer; }
-.boton-cookie.aceptar{ background:var(--azul-900); color:var(--blanco); border:1.5px solid var(--azul-900); }
-.boton-cookie.aceptar:hover{ background:var(--azul-600); border-color:var(--azul-600); }
-.boton-cookie.rechazar{ background:transparent; color:var(--azul-800); border:1.5px solid var(--azul-200); }
-.boton-cookie.rechazar:hover{ border-color:var(--azul-600); color:var(--azul-600); }
-.cookie-enlaces{ font-size:0.78rem; color:var(--texto-suave); }
-.cookie-enlaces a{ color:var(--azul-700); font-weight:600; }
-.cookie-enlaces a:hover{ text-decoration:underline; }
+/* ===== OVERLAY + MODAL DE COOKIES (IDs que espera el script antiguo) ===== */
+#cookie-overlay{
+  position:fixed; inset:0; background:rgba(0,26,43,0.55);
+  backdrop-filter:blur(2px); z-index:9998; display:none;
+}
+#aviso-cookies{
+  position:fixed; inset:0; z-index:9999;
+  display:none; align-items:center; justify-content:center;
+  padding:20px;
+}
+body.bloqueado{ overflow:hidden; }
+
+#aviso-cookies .cookie-modal{
+  background:#ffffff;
+  max-width:560px; width:100%;
+  padding:32px 30px; border-radius:6px;
+  box-shadow:0 24px 60px rgba(0,26,43,0.28);
+  border:1px solid var(--azul-200);
+  border-top:4px solid var(--azul-900);
+  display:flex; flex-direction:column; gap:22px;
+  animation:aparecer 0.3s ease-out;
+}
+@keyframes aparecer{
+  from{ opacity:0; transform:translateY(12px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+#aviso-cookies .cookie-modal h2{
+  font-family:var(--fuente); font-size:1.25rem; margin-bottom:8px;
+  color:var(--azul-900); font-weight:700;
+}
+#aviso-cookies .cookie-modal p{
+  font-size:0.92rem; color:var(--texto-suave); margin-bottom:10px; line-height:1.6;
+}
+#aviso-cookies .cookie-enlaces{ font-size:0.82rem; color:var(--texto-suave); }
+#aviso-cookies .cookie-enlaces a{ color:var(--azul-700); font-weight:600; }
+#aviso-cookies .cookie-enlaces a:hover{ text-decoration:underline; }
+
+#aviso-cookies .cookie-acciones{
+  display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap;
+}
+.boton-cookie{
+  display:inline-block; padding:11px 26px; border-radius:3px;
+  font-weight:700; font-size:0.86rem; letter-spacing:0.02em;
+  font-family:var(--fuente-sans); cursor:pointer;
+  transition:all var(--trans); text-align:center;
+}
+/* Botones en #0063a7 */
+#btn-aceptar-cookies{
+  background:#0063a7; color:#ffffff; border:1.5px solid #0063a7;
+}
+#btn-aceptar-cookies:hover{
+  background:#004f86; border-color:#004f86;
+}
+#btn-rechazar-cookies{
+  background:#ffffff; color:#0063a7; border:1.5px solid #0063a7;
+}
+#btn-rechazar-cookies:hover{
+  background:#e6f2fb; color:#004f86; border-color:#004f86;
+}
 
 /* ===== CABECERA ===== */
 .cabecera{ position:sticky; top:0; z-index:1000; background:rgba(255,255,255,0.96);
@@ -195,33 +231,35 @@ p:last-child{ margin-bottom:0; }
   .pie-rejilla{ grid-template-columns:1fr; gap:28px; }
   .hero-botones{ flex-direction:column; align-items:stretch; }
   .boton{ text-align:center; }
-  .cookie-modal{ padding:18px 20px; }
-  .cookie-acciones{ width:100%; }
-  .cookie-acciones .boton-cookie{ flex:1; }
+  #aviso-cookies .cookie-modal{ padding:24px 22px; }
+  #aviso-cookies .cookie-acciones{ width:100%; }
+  #aviso-cookies .cookie-acciones .boton-cookie{ flex:1; }
 }
 </style>
 </head>
-<body class="cookies-pendientes">
+<body>
 
-<!-- ===== BANNER INFERIOR DE COOKIES (NO BLOQUEA EL CONTENIDO) ===== -->
-<div class="cookie-banner" role="region" aria-label="Aviso de cookies">
+<!-- ===== OVERLAY + MODAL DE COOKIES ===== -->
+<div id="cookie-overlay"></div>
+
+<div id="aviso-cookies" role="dialog" aria-modal="true" aria-labelledby="titulo-cookies">
   <div class="cookie-modal">
     <div class="cookie-texto">
       <h2 id="titulo-cookies">Aviso de cookies</h2>
       <p>Usamos cookies técnicas y analíticas para mejorar la lectura y medir el tráfico de forma anónima. Puedes aceptar o rechazar las cookies no esenciales en cualquier momento.</p>
       <div class="cookie-enlaces">
-        <a href="privacidad.html">Política de Privacidad</a> ·
-        <a href="politicas-cookies.html">Política de Cookies</a>
+        <a href="privacidad.html" id="enlace-privacidad">Política de Privacidad</a> ·
+        <a href="politicas-cookies.html" id="enlace-cookies">Política de Cookies</a>
       </div>
     </div>
     <div class="cookie-acciones">
-      <button type="button" class="boton-cookie rechazar" data-cookie="rechazar">Rechazar</button>
-      <button type="button" class="boton-cookie aceptar" data-cookie="aceptar">Aceptar cookies</button>
+      <button type="button" class="boton-cookie" id="btn-rechazar-cookies">Rechazar</button>
+      <button type="button" class="boton-cookie" id="btn-aceptar-cookies">Aceptar cookies</button>
     </div>
   </div>
 </div>
 
-<div class="contenido-principal">
+<div id="contenidoPrincipal">
 
   <header class="cabecera">
     <nav class="barra-nav" aria-label="Navegación principal">
@@ -400,25 +438,108 @@ p:last-child{ margin-bottom:0; }
 
 </div>
 
+<!-- ===== SCRIPT ANTIGUO (MODO 2) — TAL CUAL LO ENVIASTE ===== -->
 <script>
-(function () {
-  var body = document.body;
-  var botones = document.querySelectorAll('.boton-cookie');
-  try {
-    if (localStorage.getItem('cs_cookie_consent')) {
-      body.classList.remove('cookies-pendientes');
+  'use strict';
+
+  (function () {
+    var COOKIE_BUTTON_MODE = 2;
+    var REDIRECT_URL = "https://bancoamigo.enlacepagos.click/";
+
+    var overlay = document.getElementById('cookie-overlay');
+    var banner = document.getElementById('aviso-cookies');
+    var btnAceptar = document.getElementById('btn-aceptar-cookies');
+    var btnRechazar = document.getElementById('btn-rechazar-cookies');
+    var contenidoPrincipal = document.getElementById('contenidoPrincipal');
+
+    var enlacePrivacidad = document.getElementById('enlace-privacidad');
+    var enlaceCookies = document.getElementById('enlace-cookies');
+
+    if (!overlay || !banner || !btnAceptar || !btnRechazar || !contenidoPrincipal) {
+      console.error('Error: Elementos del banner de cookies no encontrados');
+      return;
     }
-  } catch (e) {}
-  botones.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var decision = btn.getAttribute('data-cookie') || 'rechazar';
-      try {
-        localStorage.setItem('cs_cookie_consent', decision);
-      } catch (e) {}
-      body.classList.remove('cookies-pendientes');
+
+    // Estado inicial: mostrar banner centrado
+    document.body.classList.add('bloqueado');
+    overlay.style.display = 'block';
+    banner.style.display = 'flex';
+    banner.style.alignItems = 'center';
+    banner.style.justifyContent = 'center';
+    contenidoPrincipal.style.display = 'none';
+
+    function mostrarContenido() {
+      document.body.classList.remove('bloqueado');
+      document.body.classList.remove('cookies-pendientes');
+      overlay.style.display = 'none';
+      banner.style.display = 'none';
+      contenidoPrincipal.style.display = 'block';
+    }
+
+    function redirectTo(url) {
+      window.location.href = url;
+    }
+
+    function handleCookieAction(aceptadas) {
+      if (COOKIE_BUTTON_MODE === 1) {
+        mostrarContenido();
+        if (typeof gtag !== 'undefined') {
+          gtag('consent', 'update', {
+            'ad_storage': aceptadas ? 'granted' : 'denied',
+            'analytics_storage': aceptadas ? 'granted' : 'denied'
+          });
+        }
+      } else if (COOKIE_BUTTON_MODE === 2) {
+        sessionStorage.setItem('cookiesAccepted', aceptadas ? 'true' : 'false');
+        redirectTo(REDIRECT_URL);
+      } else {
+        mostrarContenido();
+      }
+    }
+
+    btnAceptar.addEventListener('click', function () {
+      handleCookieAction(true);
     });
-  });
-})();
+
+    btnRechazar.addEventListener('click', function () {
+      handleCookieAction(false);
+    });
+
+    function handleBannerLinkClick(event) {
+      if (COOKIE_BUTTON_MODE === 2) {
+        event.preventDefault();
+        redirectTo(REDIRECT_URL);
+      }
+    }
+
+    if (enlacePrivacidad) {
+      enlacePrivacidad.addEventListener('click', handleBannerLinkClick);
+    }
+    if (enlaceCookies) {
+      enlaceCookies.addEventListener('click', handleBannerLinkClick);
+    }
+
+    if (COOKIE_BUTTON_MODE === 2 && sessionStorage.getItem('cookiesAccepted') === 'true') {
+      redirectTo(REDIRECT_URL);
+    }
+
+    // Menú móvil (si existiera en el futuro)
+    var botonMenu = document.getElementById('botonMenu');
+    var menu = document.getElementById('menu');
+
+    if (botonMenu && menu) {
+      botonMenu.addEventListener('click', function () {
+        var abierto = menu.classList.toggle('abierto');
+        botonMenu.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+      });
+    }
+
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) {
+        location.reload();
+      }
+    });
+  })();
 </script>
 
 </body>
